@@ -1,0 +1,160 @@
+/*
+ * Crafted by the bare hands of therecanonlybeone :)
+ *  --- Runs the Sestertius menu and handles the user's choices --- .
+ * Disclaimer: Transaction data is temporary and is lost when the program exits.
+ */
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Map;
+
+/** Starts Sestertius and coordinates the menu and console input. */
+public class main {
+    private static final category[] INCOME_CATEGORIES = {category.SALARY, category.OTHER};
+    private static final category[] EXPENSE_CATEGORIES = {
+        category.FOOD,
+        category.TRANSPORT,
+        category.BILLS,
+        category.ENTERTAINMENT,
+        category.OTHER
+    };
+
+    public static void main(String[] args) {
+        budget_tracker tracker = new budget_tracker();
+        input_helper input = new input_helper();
+        boolean running = true;
+
+        while (running) {
+            showMenu();
+            int choice = input.readMenuChoice("Choose an option: ", 1, 8);
+            switch (choice) {
+                case 1:
+                    addTransaction(tracker, input, transaction_type.INCOME);
+                    break;
+                case 2:
+                    addTransaction(tracker, input, transaction_type.EXPENSE);
+                    break;
+                case 3:
+                    showTransactions(tracker);
+                    break;
+                case 4:
+                    showSummary(tracker);
+                    break;
+                case 5:
+                    showExpensesByCategory(tracker);
+                    break;
+                case 6:
+                    setMonthlySpendingLimit(tracker, input);
+                    break;
+                case 7:
+                    compareMonthlySpendingLimit(tracker);
+                    break;
+                case 8:
+                    running = false;
+                    System.out.println("Goodbye.");
+                    break;
+                default:
+                    System.out.println("That menu option is not available.");
+            }
+            System.out.println();
+        }
+    }
+
+    /** Prints the available actions. */
+    private static void showMenu() {
+        System.out.println("=== Sestertius Budget Tracker ===");
+        System.out.println("1. Add income");
+        System.out.println("2. Add expense");
+        System.out.println("3. View all transactions");
+        System.out.println("4. Show budget summary");
+        System.out.println("5. Show expenses by category");
+        System.out.println("6. Set monthly spending limit");
+        System.out.println("7. Compare this month's expenses with the limit");
+        System.out.println("8. Exit");
+    }
+
+    /** Collects a transaction's details and adds it to the tracker. */
+    private static void addTransaction(budget_tracker tracker, input_helper input, transaction_type type) {
+        category[] categories = type == transaction_type.INCOME ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+        category selectedCategory = chooseCategory(input, categories);
+        BigDecimal amount = input.readPositiveAmount("Amount: $");
+        LocalDate date = input.readDate("Date (YYYY-MM-DD): ");
+        String description = input.readNonEmptyText("Description: ");
+
+        tracker.addTransaction(new transaction(amount, type, selectedCategory, date, description));
+        System.out.println("Transaction added.");
+    }
+
+    /** Displays valid categories for this transaction type and reads a selection. */
+    private static category chooseCategory(input_helper input, category[] categories) {
+        System.out.println("Choose a category:");
+        for (int index = 0; index < categories.length; index++) {
+            System.out.println((index + 1) + ". " + categories[index]);
+        }
+        int choice = input.readMenuChoice("Category: ", 1, categories.length);
+        return categories[choice - 1];
+    }
+
+    /** Lists every transaction recorded during this run. */
+    private static void showTransactions(budget_tracker tracker) {
+        if (tracker.getTransactions().isEmpty()) {
+            System.out.println("No transactions have been recorded.");
+            return;
+        }
+
+        for (transaction transaction : tracker.getTransactions()) {
+            System.out.println(transaction.getDate() + " | " + transaction.getType() + " | "
+                    + transaction.getCategory() + " | $" + formatMoney(transaction.getAmount()) + " | "
+                    + transaction.getDescription());
+        }
+    }
+
+    /** Prints the overall income, expense, and balance totals. */
+    private static void showSummary(budget_tracker tracker) {
+        System.out.println("Total income:   $" + formatMoney(tracker.getTotalIncome()));
+        System.out.println("Total expenses: $" + formatMoney(tracker.getTotalExpenses()));
+        System.out.println("Current balance: $" + formatMoney(tracker.getBalance()));
+    }
+
+    /** Prints expense totals for each category. */
+    private static void showExpensesByCategory(budget_tracker tracker) {
+        if (tracker.getTotalExpenses().signum() == 0) {
+            System.out.println("No expenses have been recorded.");
+            return;
+        }
+
+        Map<category, BigDecimal> totals = tracker.getExpensesByCategory();
+        for (Map.Entry<category, BigDecimal> entry : totals.entrySet()) {
+            System.out.println(entry.getKey() + ": $" + formatMoney(entry.getValue()));
+        }
+    }
+
+    /** Reads and stores a new monthly spending limit. */
+    private static void setMonthlySpendingLimit(budget_tracker tracker, input_helper input) {
+        BigDecimal limit = input.readPositiveAmount("Monthly spending limit: $");
+        tracker.setMonthlySpendingLimit(limit);
+        System.out.println("Monthly spending limit set to $" + formatMoney(limit) + ".");
+    }
+
+    /** Compares current-calendar-month expenses with the stored limit. */
+    private static void compareMonthlySpendingLimit(budget_tracker tracker) {
+        if (!tracker.hasMonthlySpendingLimit()) {
+            System.out.println("Set a monthly spending limit first.");
+            return;
+        }
+
+        BigDecimal spent = tracker.getCurrentMonthExpenses();
+        BigDecimal limit = tracker.getMonthlySpendingLimit();
+        System.out.println("This month's expenses: $" + formatMoney(spent));
+        System.out.println("Monthly spending limit: $" + formatMoney(limit));
+        if (spent.compareTo(limit) > 0) {
+            System.out.println("Over limit by: $" + formatMoney(spent.subtract(limit)));
+        } else {
+            System.out.println("Remaining: $" + formatMoney(limit.subtract(spent)));
+        }
+    }
+
+    /** Formats a money value to exactly two decimal places. */
+    private static String formatMoney(BigDecimal amount) {
+        return amount.setScale(2).toPlainString();
+    }
+}
