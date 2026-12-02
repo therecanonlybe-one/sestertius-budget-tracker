@@ -1,15 +1,11 @@
 # Changelog
 
-<<<<<<< HEAD
 ## Release v1.2.3
 
 - Prepared Windows, Linux, and macOS release packages for running Sestertius from a terminal.
 - Added platform-specific launch instructions and launchers for the cross-platform Java JAR.
 - Updated release documentation to identify Java 11 or newer as the minimum runtime requirement.
 - Added a distributable JAR manifest so the application can be started with `java -jar sestertius-budget-tracker-v1.2.3.jar`.
-
-=======
->>>>>>> old-sestertius/main
 ## Initial Commit (v.1.1)
 
 - Added a console menu for adding income and expenses, viewing transactions, and accessing budget summaries.

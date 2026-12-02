@@ -1,4 +1,0 @@
-f5a4a1d89f80aba4c41a8fad1f0d3e4e3f96a72177594c01aef98d799c47640d  sestertius-budget-tracker-v1.2.3-windows.zip
-24ac9182a820cc9615dcd60774b887ace29616e131c850c75b41d1208991b1de  sestertius-budget-tracker-v1.2.3-linux.tar.gz
-9635b0817a64bbb4a5141e2ec543333bad13ec62714fa8333075dc5f55c47e05  sestertius-budget-tracker-v1.2.3-macos.tar.gz
-c72040797b815733203f44ecfa26f935b08fa887b157a31277ff2b96489560ca  sestertius-budget-tracker-v1.2.3.jar
