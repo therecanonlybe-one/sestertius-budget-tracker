@@ -1,6 +1,6 @@
 /*
  * Crafted by the bare hands of therecanonlybeone :)
- *  --- Reads and validates values entered in the Sestertius console. --- 
+ *  --- Reads and validates values entered in the Sestertius Budget Tracker console. --- 
  * Disclaimer: Transaction data is temporary and is lost when the program exits.
  */
 import java.math.BigDecimal;
