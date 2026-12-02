@@ -11,7 +11,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /** Starts Sestertius and coordinates the menu and console input. */
 public class main {
     private static final String[] FAREWELLS = {
-        "Goodbye...",
+        "Farewell...",
         "Adios...",
         "Au revoir...",
         "Auf Wiedersehen...",
@@ -60,6 +60,7 @@ public class main {
         while (running) {
             showMenu();
             int choice = input.readMenuChoice("Choose an option: ", 1, 8);
+            clearConsole();
             switch (choice) {
                 case 1:
                     addTransaction(tracker, input, transaction_type.INCOME);
@@ -104,6 +105,12 @@ public class main {
         System.out.println("6. Set monthly spending limit");
         System.out.println("7. Compare this month's expenses with the limit");
         System.out.println("8. Exit");
+    }
+
+    /** Clears the visible console in terminals that support ANSI escape codes. */
+    private static void clearConsole() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 
     /** Collects a transaction's details and adds it to the tracker. */
@@ -188,18 +195,18 @@ public class main {
         BigDecimal spent = tracker.getCurrentMonthExpenses();
         System.out.println("This month's expenses: $" + formatMoney(spent));
         if (!tracker.hasMonthlySpendingLimit()) {
-            System.out.println("Monthly spending limit: Not set.");
+            System.out.println("Monthly expense limit: Not set.");
             return;
         }
 
         BigDecimal limit = tracker.getMonthlySpendingLimit();
-        System.out.println("Monthly spending limit: $" + formatMoney(limit));
+        System.out.println("Monthly expense limit: $" + formatMoney(limit));
         if (spent.compareTo(limit) > 0) {
             System.out.println("Over limit by: $" + formatMoney(spent.subtract(limit)));
         } else if (spent.compareTo(limit) == 0) {
             System.out.println("Spending is exactly at the monthly limit.");
         } else {
-            System.out.println("Remaining: $" + formatMoney(limit.subtract(spent)));
+            System.out.println("Remaining funds: $" + formatMoney(limit.subtract(spent)));
         }
     }
 

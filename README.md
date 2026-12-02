@@ -12,11 +12,12 @@ The current version records income and expenses during one run, summarizes spend
 
 - Add income and expense transactions
 - View transactions recorded during the current run
-- Show total income, total expenses, current balance, and current-calendar-month spending against the monthly limit, including remaining or over-limit amounts
+- Shows total income, total expenses, current balance, current-calendar-month expenses, the monthly expense limit, and remaining funds or the amount over the limit
 - Review expense totals by category
 - Set a monthly spending limit and compare it with current-calendar-month expenses
 - Validate menu choices, amounts, dates, and descriptions
-- Show one of 30 randomly selected multilingual farewells when exiting
+- Shows one of 30 randomly selected multilingual farewells when exiting
+- Clear the console after a menu choice in terminals that support ANSI escape codes
 
 ## Project structure
 
@@ -61,11 +62,13 @@ The source files do not declare a Java package. In a Java IDE, run the `main` cl
 
 ## Budget summary
 
-The budget summary reports overall income, expenses, and balance, as well as expenses dated in the current calendar month. When a monthly spending limit is set, it shows the remaining amount, reports when spending is exactly at the limit, or shows how much spending is over the limit. If no limit is set, the summary says so.
+The budget summary reports overall income, expenses, and balance, as well as expenses dated in the current calendar month. When a monthly expense limit is set, it shows remaining funds, reports when spending is exactly at the limit, or shows how much spending is over the limit. If no limit is set, the summary says so.
+
+After a valid menu choice is entered, Sestertius clears the visible console using ANSI escape codes. This works in terminals with ANSI support; some IDE consoles may show the output without clearing.
 
 ## Exit message
 
-Exiting displays one randomly selected farewell from 30 languages, including Latin, in a simple ASCII-style box.
+Exiting displays one randomly selected farewell from a dozen or more languages in a simple fancy spanshy ASCII-style box.
 
 ## Data handling
 

@@ -10,5 +10,13 @@
 
 ## Implemented updates (v.1.2)
 
-- Enhanced the budget summary with current-calendar-month expenses, the monthly spending limit, and the remaining or over-limit amount, including clear output when no limit is set.
-- Added a decorated, randomly selected multilingual farewell when exiting.
+- Enhanced the budget summary with current-calendar-month expenses, the monthly expense limit, and remaining funds or the over-limit amount, including clear output when no limit is set.
+- Added a decorated, randomly selected multilingual farewell when exiting. In use, the program was reported to still show the default v.1.1 "Goodbye." message instead of the selected farewell.
+- Added console clearing after a valid menu choice in terminals that support ANSI escape codes.
+
+## Patch update (v.1.2.1; patches v.1.2)
+
+- Clarified the budget summary labels to identify the monthly expense limit and remaining funds.
+- Fixed summary output for spending exactly at the monthly limit, which now clearly states that the limit has been reached.
+- Improved the empty-budget summary by explicitly reporting when no transactions have been recorded.
+- (Hopefully) Addressed a bug in which the default v.1.1 "Goodbye." message continued to appear instead of the multilingual exit "Farewell" message.
