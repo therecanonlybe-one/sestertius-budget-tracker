@@ -6,9 +6,43 @@
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Starts Sestertius and coordinates the menu and console input. */
 public class main {
+    private static final String[] FAREWELLS = {
+        "Goodbye...",
+        "Adios...",
+        "Au revoir...",
+        "Auf Wiedersehen...",
+        "Arrivederci...",
+        "Adeus...",
+        "Tot ziens...",
+        "Hej da...",
+        "Ha det...",
+        "Farvel...",
+        "Nakemiin...",
+        "Hwyl fawr...",
+        "Do widzenia...",
+        "Na shledanou...",
+        "Dovidenia...",
+        "Viszontlatasra...",
+        "La revedere...",
+        "Agur...",
+        "Do svidaniya...",
+        "Do pobachennya...",
+        "Hoscakal...",
+        "Ma as salama...",
+        "Lehitraot...",
+        "Alvida...",
+        "Biday...",
+        "Sayonara...",
+        "Annyeong...",
+        "Zai jian...",
+        "Kwaheri...",
+        "Vale..."
+    };
+
     private static final category[] INCOME_CATEGORIES = {category.SALARY, category.OTHER};
     private static final category[] EXPENSE_CATEGORIES = {
         category.FOOD,
@@ -50,7 +84,7 @@ public class main {
                     break;
                 case 8:
                     running = false;
-                    System.out.println("Goodbye.");
+                    showFarewell();
                     break;
                 default:
                     System.out.println("That menu option is not available.");
@@ -110,9 +144,13 @@ public class main {
 
     /** Prints the overall income, expense, and balance totals. */
     private static void showSummary(budget_tracker tracker) {
+        if (tracker.getTransactions().isEmpty()) {
+            System.out.println("No transactions have been recorded.");
+        }
         System.out.println("Total income:   $" + formatMoney(tracker.getTotalIncome()));
         System.out.println("Total expenses: $" + formatMoney(tracker.getTotalExpenses()));
         System.out.println("Current balance: $" + formatMoney(tracker.getBalance()));
+        showMonthlySpendingDetails(tracker);
     }
 
     /** Prints expense totals for each category. */
@@ -142,15 +180,36 @@ public class main {
             return;
         }
 
+        showMonthlySpendingDetails(tracker);
+    }
+
+    /** Displays current-month expenses and, when set, their status against the limit. */
+    private static void showMonthlySpendingDetails(budget_tracker tracker) {
         BigDecimal spent = tracker.getCurrentMonthExpenses();
-        BigDecimal limit = tracker.getMonthlySpendingLimit();
         System.out.println("This month's expenses: $" + formatMoney(spent));
+        if (!tracker.hasMonthlySpendingLimit()) {
+            System.out.println("Monthly spending limit: Not set.");
+            return;
+        }
+
+        BigDecimal limit = tracker.getMonthlySpendingLimit();
         System.out.println("Monthly spending limit: $" + formatMoney(limit));
         if (spent.compareTo(limit) > 0) {
             System.out.println("Over limit by: $" + formatMoney(spent.subtract(limit)));
+        } else if (spent.compareTo(limit) == 0) {
+            System.out.println("Spending is exactly at the monthly limit.");
         } else {
             System.out.println("Remaining: $" + formatMoney(limit.subtract(spent)));
         }
+    }
+
+    /** Prints a randomly selected farewell inside a simple console box. */
+    private static void showFarewell() {
+        int index = ThreadLocalRandom.current().nextInt(FAREWELLS.length);
+        String farewell = FAREWELLS[index];
+        System.out.println("+------------------------------+");
+        System.out.printf("| %-28s |%n", farewell);
+        System.out.println("+------------------------------+");
     }
 
     /** Formats a money value to exactly two decimal places. */

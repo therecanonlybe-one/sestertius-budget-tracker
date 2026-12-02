@@ -6,16 +6,17 @@ The project is designed to help users keep a simple record of their finances thr
 
 Made for COP-2800-4 Java Programming Final Project.
 
-The current version records income and expenses during one run, summarizes spending by category, and compares current-month expenses with a monthly limit.
+The current version records income and expenses during one run, summarizes spending by category, and compares current-calendar-month expenses with a monthly spending limit. Transaction data is kept in memory only and is lost when the program exits.
 
 ## Features
 
 - Add income and expense transactions
 - View transactions recorded during the current run
-- Show total income, total expenses, and current balance
+- Show total income, total expenses, current balance, and current-calendar-month spending against the monthly limit, including remaining or over-limit amounts
 - Review expense totals by category
 - Set a monthly spending limit and compare it with current-calendar-month expenses
 - Validate menu choices, amounts, dates, and descriptions
+- Show one of 30 randomly selected multilingual farewells when exiting
 
 ## Project structure
 
@@ -29,7 +30,8 @@ sestertius/
 │   ├── transaction_type.java # INCOME or EXPENSE
 │   └── category.java         # FOOD, TRANSPORT, BILLS, ENTERTAINMENT, SALARY, OTHER
 ├── .gitignore
-└── README.md
+├── README.md
+└── CHANGELOG.md
 ```
 
 `SALARY` is offered for income; the other categories are offered for expenses. `OTHER` can be used for either type.
@@ -44,8 +46,8 @@ sestertius/
 From the project root, compile the source files and run the lowercase `main` class:
 
 ```bash
-javac src/*.java
-java -cp src main
+javac -d out src/*.java
+java -cp out main
 ```
 
 The source files do not declare a Java package. In a Java IDE, run the `main` class in `src/main.java`.
@@ -55,6 +57,15 @@ The source files do not declare a Java package. In a Java IDE, run the `main` cl
 - Amounts must be greater than zero and have no more than two decimal places.
 - Dates use the `YYYY-MM-DD` format.
 - Descriptions cannot be blank.
+- Income and expense transactions must use categories valid for their transaction type.
+
+## Budget summary
+
+The budget summary reports overall income, expenses, and balance, as well as expenses dated in the current calendar month. When a monthly spending limit is set, it shows the remaining amount, reports when spending is exactly at the limit, or shows how much spending is over the limit. If no limit is set, the summary says so.
+
+## Exit message
+
+Exiting displays one randomly selected farewell from 30 languages, including Latin, in a simple ASCII-style box.
 
 ## Data handling
 
