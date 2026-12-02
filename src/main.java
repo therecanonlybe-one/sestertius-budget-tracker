@@ -1,6 +1,6 @@
 /*
  * Crafted by the bare hands of therecanonlybeone :)
- *  --- Runs the Sestertius menu and handles the user's choices --- .
+ *  --- Runs the Sestertius Budget Tracker menu and handles the user's choices --- .
  * Disclaimer: Transaction data is temporary and is lost when the program exits.
  */
 import java.math.BigDecimal;
@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Starts Sestertius and coordinates the menu and console input. */
+/** Starts Sestertius Budget Tracker and coordinates the menu and console input. */
 public class main {
     private static final String[] FAREWELLS = {
         "Goodbye...",
@@ -153,7 +153,7 @@ public class main {
             System.out.println();
         }
     }
-    /** Prints the Sestertius logo. */
+    /** Prints the Sestertius Budget Tracker logo. */
     private static void showLogo() {
         System.out.println("  .-------.     ### ### ### ### ### ##. ### ### #.# ###     .-------.");
         System.out.println(" / .-----. \\    #.. #.. #.. .#. #.. #.# .#. .#. #.# #..    / .-----. \\");
@@ -250,7 +250,7 @@ public class main {
         System.out.println("Monthly spending limit set to $" + formatMoney(limit) + ".");
     }
 
-    /** Compares current-calendar-month expenses with the stored limit. */
+    /** Compares current_calendar_month expenses with the stored limit. */
     private static void compareMonthlySpendingLimit(budget_tracker tracker) {
         if (!tracker.hasMonthlySpendingLimit()) {
             System.out.println("Set a monthly spending limit first.");
@@ -260,7 +260,7 @@ public class main {
         showMonthlySpendingDetails(tracker);
     }
 
-    /** Displays current-month expenses and, when set, their status against the limit. */
+    /** Displays current_month expenses and, when set, their status against the limit. */
     private static void showMonthlySpendingDetails(budget_tracker tracker) {
         BigDecimal spent = tracker.getCurrentMonthExpenses();
         System.out.println("This month's expenses: $" + formatMoney(spent));
