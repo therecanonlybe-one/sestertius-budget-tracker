@@ -20,3 +20,8 @@
 - Fixed summary output for spending exactly at the monthly limit, which now clearly states that the limit has been reached.
 - Improved the empty-budget summary by explicitly reporting when no transactions have been recorded.
 - (Hopefully) Addressed a bug in which the default v.1.1 "Goodbye." message continued to appear instead of the multilingual exit "Farewell" message.
+
+## Quality-of-life updates (v.1.2.2)
+
+- Added an ASCII logo above the main menu.
+- Updated exit messages to display the selected farewell with its language and English equivalent; "Goodbye..." remains a possible randomized English selection, alongside five fictional-language options.

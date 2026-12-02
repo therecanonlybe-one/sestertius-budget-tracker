@@ -11,7 +11,7 @@ import java.util.concurrent.ThreadLocalRandom;
 /** Starts Sestertius and coordinates the menu and console input. */
 public class main {
     private static final String[] FAREWELLS = {
-        "Farewell...",
+        "Goodbye...",
         "Adios...",
         "Au revoir...",
         "Auf Wiedersehen...",
@@ -43,6 +43,65 @@ public class main {
         "Vale..."
     };
 
+    private static final String[] FAREWELL_LANGUAGES = {
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Italian",
+        "Portuguese",
+        "Dutch",
+        "Swedish",
+        "Norwegian",
+        "Danish",
+        "Finnish",
+        "Welsh",
+        "Polish",
+        "Czech",
+        "Slovak",
+        "Hungarian",
+        "Romanian",
+        "Basque",
+        "Russian",
+        "Ukrainian",
+        "Turkish",
+        "Arabic",
+        "Hebrew",
+        "Hindi/Urdu",
+        "Bengali",
+        "Japanese",
+        "Korean",
+        "Mandarin",
+        "Swahili",
+        "Latin"
+    };
+
+    private static final String[] FICTIONAL_FAREWELLS = {
+        "Namarie...",
+        "Geros ilas...",
+        "Navaer...",
+        "Choy rah...",
+        "Hayalovay..."
+    };
+
+    private static final String[] FICTIONAL_LANGUAGES = {
+        "Quenya",
+        "High Valyrian",
+        "Sindarin",
+        "Huttese",
+        "Na'vi"
+    };
+
+    private static final String[] FICTIONAL_MEANINGS = {
+        "Farewell",
+        "Goodbye",
+        "Farewell",
+        "Goodbye",
+        "Bye!"
+    };
+
+
+
     private static final category[] INCOME_CATEGORIES = {category.SALARY, category.OTHER};
     private static final category[] EXPENSE_CATEGORIES = {
         category.FOOD,
@@ -58,6 +117,7 @@ public class main {
         boolean running = true;
 
         while (running) {
+            showLogo();
             showMenu();
             int choice = input.readMenuChoice("Choose an option: ", 1, 8);
             clearConsole();
@@ -93,10 +153,20 @@ public class main {
             System.out.println();
         }
     }
+    /** Prints the Sestertius logo. */
+    private static void showLogo() {
+        System.out.println("  .-------.     ### ### ### ### ### ##. ### ### #.# ###     .-------.");
+        System.out.println(" / .-----. \\    #.. #.. #.. .#. #.. #.# .#. .#. #.# #..    / .-----. \\");
+        System.out.println("| |  ***  | |   ### ##. ### .#. ##. ##. .#. .#. #.# ###   | |  ***  | |");
+        System.out.println(" \\ '-----' /    ..# #.. ..# .#. #.. #.# .#. .#. #.# ..#    \\ '-----' /");
+        System.out.println("  '-------'     ### ### ### .#. ### #.# .#. ### ### ###     '-------'");
+        System.out.println();
+        System.out.println("                      B U D G E T  T R A C K E R");
+        System.out.println();
+    }
 
     /** Prints the available actions. */
     private static void showMenu() {
-        System.out.println("=== Sestertius Budget Tracker ===");
         System.out.println("1. Add income");
         System.out.println("2. Add expense");
         System.out.println("3. View all transactions");
@@ -210,13 +280,37 @@ public class main {
         }
     }
 
-    /** Prints a randomly selected farewell inside a simple console box. */
+    /** Prints a randomly selected farewell with its language in a console box. */
     private static void showFarewell() {
-        int index = ThreadLocalRandom.current().nextInt(FAREWELLS.length);
-        String farewell = FAREWELLS[index];
-        System.out.println("+------------------------------+");
-        System.out.printf("| %-28s |%n", farewell);
-        System.out.println("+------------------------------+");
+        int totalFarewells = FAREWELLS.length + FICTIONAL_FAREWELLS.length;
+        int index = ThreadLocalRandom.current().nextInt(totalFarewells);
+
+        String farewell;
+        String language;
+        String meaning;
+
+        if (index < FAREWELLS.length) {
+            farewell = FAREWELLS[index];
+            language = FAREWELL_LANGUAGES[index];
+            meaning = "Farewell...";
+        } else {
+            int fictionalIndex = index - FAREWELLS.length;
+            farewell = FICTIONAL_FAREWELLS[fictionalIndex];
+            language = FICTIONAL_LANGUAGES[fictionalIndex];
+            meaning = FICTIONAL_MEANINGS[fictionalIndex];
+        }
+
+        String message = farewell + " (that's \"" + meaning + "\" in " + language + "!)";
+
+        String border = "+";
+        for (int count = 0; count < message.length() + 2; count++) {
+            border += "-";
+        }
+        border += "+";
+
+        System.out.println(border);
+        System.out.println("| " + message + " |");
+        System.out.println(border);
     }
 
     /** Formats a money value to exactly two decimal places. */

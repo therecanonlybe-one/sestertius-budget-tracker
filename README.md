@@ -27,14 +27,14 @@ The current version records income and expenses during one run, summarizes spend
 
 ## Features
 
-- Add income and expense transactions
-- View transactions recorded during the current run
-- Shows total income, total expenses, current balance, current-calendar-month expenses, the monthly expense limit, and remaining funds or the amount over the limit
-- Review expense totals by category
-- Set a monthly spending limit and compare it with current-calendar-month expenses
-- Validate menu choices, amounts, dates, and descriptions
-- Shows one of 30 randomly selected multilingual farewells when exiting
-- Clear the console after a menu choice in terminals that support ANSI escape codes
+- Add income and expense transactions.
+- View transactions recorded during the current run.
+- Shows total income, total expenses, current balance, current-calendar-month expenses, the monthly expense limit, and remaining funds or the amount over the limit.
+- Review expense totals by category.
+- Set a monthly spending limit and compare it with current-calendar-month expenses.
+- Validate menu choices, amounts, dates, and descriptions.
+- Displays an ASCII logo above the menu.
+- Shows a randomly selected multilingual farewell, with its language and English meaning, when exiting.
 
 ## Project structure
 
@@ -85,7 +85,7 @@ After a valid menu choice is entered, Sestertius clears the visible console usin
 
 ## Exit message
 
-Exiting displays one randomly selected farewell from a dozen or more languages in a simple fancy spanshy ASCII-style box.
+Exiting displays one randomly selected farewell from a dozen or more languages in a simple fancy spanshy ASCII-style box. Each farewell is shown with its language and English equivalent.
 
 ## Data handling
 
