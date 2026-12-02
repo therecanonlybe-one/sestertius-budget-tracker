@@ -1,7 +1,7 @@
 <table align="center">
 <tr>
 <td align="center">
-<pre>
+
 
 ```text
 .-------.     ### ### ### ### ### ##. ### ### #.# ###     .-------.
@@ -12,7 +12,7 @@
 
 B   U   D   G   E   T      T   R   A   C   K   E   R
 ```
-</pre>
+
 </td>
 </tr>
 </table>
