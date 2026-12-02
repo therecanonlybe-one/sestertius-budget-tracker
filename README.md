@@ -23,7 +23,7 @@ The project is designed to help users keep a simple record of their finances thr
 
 Made for COP-2800-4 Java Programming Final Project.
 
-The current version records income and expenses during one run, summarizes spending by category, and compares current-calendar-month expenses with a monthly spending limit. Transaction data is kept in memory only and is lost when the program exits.
+The current version records income and expenses during one run, summarizes spending by category, and compares current expenses with a monthly spending limit. Transaction data is kept in memory only and is lost when the program exits.
 
 ## Features
 
