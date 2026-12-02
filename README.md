@@ -39,7 +39,11 @@ The current version records income and expenses during one run, summarizes spend
 ## Project structure
 
 ```text
+<<<<<<< HEAD
 sestertius-budget-tracker/
+=======
+sestertius/
+>>>>>>> old-sestertius/main
 ├── src/
 │   ├── main.java             # Menu and application loop
 │   ├── input_helper.java     # Reads and validates console input
@@ -56,6 +60,7 @@ sestertius-budget-tracker/
 
 ## Requirements
 
+<<<<<<< HEAD
 - Java Runtime Environment (JRE) or Java Development Kit (JDK) 11 or newer
 - A terminal or Java IDE
 
@@ -123,6 +128,18 @@ From the project root:
 javac -d out src/*.java
 jar cfe sestertius-budget-tracker-v1.2.3.jar main -C out .
 java -jar sestertius-budget-tracker-v1.2.3.jar
+=======
+- Java Development Kit (JDK)
+- A terminal or Java IDE
+
+## Compile and run
+
+From the project root, compile the source files and run the lowercase `main` class:
+
+```bash
+javac -d out src/*.java
+java -cp out main
+>>>>>>> old-sestertius/main
 ```
 
 The source files do not declare a Java package. In a Java IDE, run the `main` class in `src/main.java`.
