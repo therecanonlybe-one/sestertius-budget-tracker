@@ -31,3 +31,4 @@
 
 - Added an ASCII logo above the main menu.
 - Updated exit messages to display the selected farewell with its language and English equivalent; "Goodbye..." remains a possible randomized English selection, alongside five fictional-language options.
+- Confirmed a bug in which the default v.1.1 "Goodbye." was indeed addressed and patched.
