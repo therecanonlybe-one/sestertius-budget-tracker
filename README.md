@@ -25,10 +25,6 @@ From v1.2.3 (legacy) and up, the program will be a feature-complete desktop exec
 
 Initial version v1.2.3 (legacy) made for COP-2800-4 Java Programming Final Project.
 
-The current version records income and expenses during one run, summarizes spending by category, and compares current expenses with a monthly spending limit. 
-
-Disclaimer: Transaction data is kept in memory only and is lost when the program exits.
-
 ### Features (latest)
 
 The following features describe the planned privacy-focused upgrade and are not available in the legacy v1.2.3 release.
@@ -55,7 +51,9 @@ The following features describe the planned privacy-focused upgrade and are not 
 
 ## Legacy (v.1.2.3)
 
-The current legacy release (v1.2.3) is a console application. Transaction data and the monthly spending limit are held in memory and are lost when the program exits.
+Initial version v1.2.3 (legacy) made for COP-2800-4 Java Programming Final Project. Transaction data and the monthly spending limit are held in memory and are lost when the program exits.
+
+This version records income and expenses during one run, summarizes spending by category, and compares current expenses with a monthly spending limit. 
 
 ### Features (legacy)
 
