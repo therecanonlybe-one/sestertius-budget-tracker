@@ -19,9 +19,9 @@ B   U   D   G   E   T      T   R   A   C   K   E   R
 
 # Latest (v.2.0.0) 
 
-The project was at first, designed as a way to help users keep a simple record of their finances through a text-based Java console menu.
+The project was originally designed to help users keep a simple record of their finances through a text-based Java console menu.
 
-From v1.2.3 (legacy) and up, the program will be a feature-complete desktop executable, with an optional web interface.
+From v1.2.3 (legacy) onward, the program will be a feature-complete desktop executable with an optional web interface.
 
 Initial version v1.2.3 (legacy) made for COP-2800-4 Java Programming Final Project.
 
@@ -29,7 +29,7 @@ Initial version v1.2.3 (legacy) made for COP-2800-4 Java Programming Final Proje
 
 The following features describe the planned privacy-focused upgrade and are not available in the legacy v1.2.3 release.
 
-- Improved UI/UX experience i.e.,desktop interface with a budget dashboard.
+- Improved UI/UX experience, i.e., a desktop interface with a budget dashboard.
 - Add, edit, delete, sort, search, and filter transactions.
 - Persist transactions and monthly budget settings locally across sessions.
 - View monthly totals, category summaries, spending trends, and budget status.
@@ -40,7 +40,7 @@ The following features describe the planned privacy-focused upgrade and are not 
 - Optional encrypted local storage and user-controlled manual backups.
 - Controls to export or delete local data.
 - Local-first operation with no account requirement, telemetry, or automatic cloud sync.
-- Optional exchange-rate lookup through a configurable API. It sends only the currency codes needed for a rate request (no transaction details) and is not bank-account syncing.
+- Optional exchange-rate lookup through a configurable API. It sends only the currency codes needed for a rate request (no transaction details) and does not sync bank accounts.
 - Clear validation and error handling; core budgeting features work offline.
  
 ### Requirements (latest)
