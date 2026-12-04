@@ -80,7 +80,7 @@ public class main {
         "Namarie...",
         "Geros ilas...",
         "Navaer...",
-        "Choy rah...",
+        "Me jewz ku...",
         "Hayalovay..."
     };
 
